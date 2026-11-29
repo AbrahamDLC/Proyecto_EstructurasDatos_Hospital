@@ -102,3 +102,10 @@ jobs:
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
+
+                # Guardar los instaladores como Artefactos descargables
+      - name: Guardar Instaladores
+        uses: actions/upload-artifact@v4
+        with:
+          name: Clinica-${{ matrix.platform }}
+          path: clinica-frontend/src-tauri/target/release/bundle/
